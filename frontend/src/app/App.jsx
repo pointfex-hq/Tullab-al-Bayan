@@ -6,6 +6,7 @@ import MyProfile from '../features/auth/MyProfile.jsx'
 import { startGoogleSignIn } from '../features/auth/supabaseAuth.js'
 import { useLiveAuth } from '../features/auth/useLiveAuth.js'
 import { KhatamPattern, Notice, ToastProvider } from '../components/ui.jsx'
+import SiteFooter from '../components/SiteFooter.jsx'
 import { navigationFor, roleLabels, WorkspacePage } from './portalNavigation.jsx'
 import './portal.css'
 
@@ -104,6 +105,7 @@ function SignIn({ configured, callbackError }) {
           <p className="sign-in-help">Can't get in? Ask the office to check that your email is on your student record.</p>
         </div>
       </section>
+      <SiteFooter />
     </main>
   )
 }
@@ -111,14 +113,17 @@ function SignIn({ configured, callbackError }) {
 function StatusScreen({ title, message, error, children }) {
   return (
     <main className="status-screen">
-      <div className="status-card">
-        <div className="status-card-brand brand-surface"><KhatamPattern opacity={0.12} /><Brand /></div>
-        <section className="status-card-body">
-          <h1>{title}</h1>
-          <p role={error ? 'alert' : 'status'}>{message}</p>
-          {children}
-        </section>
+      <div className="status-screen-body">
+        <div className="status-card">
+          <div className="status-card-brand brand-surface"><KhatamPattern opacity={0.12} /><Brand /></div>
+          <section className="status-card-body">
+            <h1>{title}</h1>
+            <p role={error ? 'alert' : 'status'}>{message}</p>
+            {children}
+          </section>
+        </div>
       </div>
+      <SiteFooter />
     </main>
   )
 }
@@ -258,10 +263,13 @@ function PortalLayout({ role, account, onSignOut, signOutError, groups }) {
           {sidebar}
         </dialog>
       </> : sidebar}
-      <main id="portal-content" tabIndex={-1} className="portal-content">
-        {signOutError && <Notice tone="error" className="mb-4">{signOutError}</Notice>}
-        <div key={pathname} className="page-enter"><Outlet context={{ role, account }} /></div>
-      </main>
+      <div className="portal-main">
+        <main id="portal-content" tabIndex={-1} className="portal-content">
+          {signOutError && <Notice tone="error" className="mb-4">{signOutError}</Notice>}
+          <div key={pathname} className="page-enter"><Outlet context={{ role, account }} /></div>
+        </main>
+        <SiteFooter />
+      </div>
     </div>
     </ToastProvider>
   )
