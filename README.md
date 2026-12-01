@@ -2,7 +2,7 @@
 
 ### Arabic language learning and institute management portal
 
-**Developed by Team Helium**
+**Developed by [Pointfex](https://pointfex.com)**
 
 **Live portal** [Ṭullāb al-Bayān on Vercel](https://tullab-al-bayan.vercel.app/sign-in)
 
