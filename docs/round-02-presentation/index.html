@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Team Helium’s interactive Round 02 presentation for Al Bayan Institute.">
+<title>Tullab al Bayan · Team Helium</title>
+<style>
+:root{color-scheme:dark;--navy:#091527;--panel:#12243a;--gold:#f6cb77;--text:#f5f7ff;--muted:#b9c8de;--line:#344961}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% 0%,#193753,transparent 58%),var(--navy);color:var(--text);font:1.06rem/1.55 system-ui,sans-serif;min-height:100dvh}a{color:var(--gold)}button{font:inherit;cursor:pointer;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:.45rem .85rem}button:hover,button[aria-pressed=true],button[aria-current=step]{border-color:var(--gold);color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button:disabled{opacity:.42;cursor:default}
+header,footer,main,nav{max-width:1320px;margin:auto;padding-inline:clamp(1rem,4vw,4rem)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}header{border-bottom:1px solid var(--line)}strong,.gold{color:var(--gold)}header small,.muted,footer{color:var(--muted)}header small{display:block}nav{display:flex;gap:.45rem;overflow:auto;padding-block:1rem}nav button{white-space:nowrap;font-size:.9rem}
+main{min-height:67vh;padding-block:clamp(1.5rem,4vw,4rem)}main>section{animation:arrive .25s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){main>section{animation:none}}
+h1,h2,p{margin:0 0 1rem}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;font-size:clamp(2.5rem,6vw,5.6rem);letter-spacing:-.045em}h2{font-size:clamp(2.25rem,4.4vw,4.1rem)}h3{margin:.2rem 0 .5rem}.eyebrow{color:var(--gold);font-size:.88rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.hero{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:2.5rem}.hero p{max-width:40ch}.photo{width:100%;display:block;border:1px solid var(--line);border-radius:.9rem}.hero figure{margin:0}.hero figcaption{margin-top:.5rem;color:var(--muted)}.actions,.tabs{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}.primary{background:var(--gold);color:#142034;border-color:var(--gold);font-weight:750}.primary:hover{background:#ffe0a3;color:#142034}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.3rem 0}.tile,.detail{background:var(--panel);border:1px solid var(--line);border-radius:.85rem;padding:1.05rem 1.2rem}.tile p,.detail p{color:var(--muted);margin-bottom:0}.detail{margin-top:1rem;min-height:8rem}.detail ul{margin:.6rem 0}.detail li{margin:.5rem 0}.work button{text-align:left;min-height:5.4rem}.work button span{display:block;color:var(--gold);font-size:.9rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.roster{list-style:none;margin:0;padding:0}.roster li{padding:.55rem 0;border-bottom:1px solid var(--line)}.roster span{display:block;color:var(--muted)}.evidence img{max-width:460px}.track{height:4px;background:var(--line);border-radius:8px;overflow:hidden}.track div{height:100%;background:var(--gold)}footer{border-top:1px solid var(--line)}footer .actions{margin:0}aside{max-width:1320px;margin:auto;padding:0 clamp(1rem,4vw,4rem) 1rem;color:var(--muted)}dialog{background:var(--navy);color:var(--text);border:1px solid var(--line);border-radius:1rem;width:min(94vw,850px);max-height:90vh}dialog::backdrop{background:#000c}dialog img{max-width:100%;max-height:68vh;display:block;margin:1rem auto;object-fit:contain}dialog form{text-align:right}
+@media(max-width:790px){.hero,.split{grid-template-columns:1fr;gap:1rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{min-height:58vh}header small{display:none}}@media(max-width:440px){.grid{grid-template-columns:1fr}footer{align-items:flex-start}header,footer{gap:.55rem}button{padding:.42rem .65rem}}
+.task-list{list-style:none;padding:0}.task-list li{background:var(--panel);padding:.65rem .85rem;border-left:2px solid var(--gold);border-radius:.35rem}.task-list li span{display:block;color:var(--gold);font-size:.85rem;margin-bottom:.18rem}</style>
+<style>
+.workflow-detail{margin-top:1rem}.workflow-panel{border:1px solid var(--line);border-radius:.85rem;padding:1.1rem 1.25rem;background:var(--panel);animation:workflow-in .36s ease-out both;--entry:-.75rem}.workflow-panel[data-state="portal"]{border-color:var(--gold);--entry:.75rem}.workflow-panel h3{font-size:clamp(1.25rem,2.5vw,1.65rem);margin:0 0 .85rem}.workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem 1.2rem;list-style:none;margin:0;padding:0;color:var(--muted)}.workflow-steps li{border-top:2px solid var(--line);padding-top:.55rem}.workflow-panel[data-state="portal"] li{border-color:var(--gold)}.workflow-steps b{display:block;color:var(--text);margin-bottom:.15rem}
+@keyframes workflow-in{from{opacity:0;transform:translateX(var(--entry))}to{opacity:1;transform:none}}@media(max-width:600px){.workflow-steps{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.workflow-panel{animation:none}}
+</style>
+<header><div><strong>Team Helium</strong><small>Round 02 · Al Bayan Institute</small></div><div class="actions" style="margin:0"><button id="notes" aria-expanded="false" aria-controls="cue">Speaker notes</button><button id="full">Full screen</button></div></header>
+<nav id="nav" aria-label="Presentation chapters"></nav>
+<main id="main" tabindex="-1"></main>
+<aside id="cue" hidden></aside>
+<footer><div style="flex:1"><div id="progress" aria-live="polite"></div><div class="track" aria-hidden="true"><div id="bar"></div></div></div><div class="actions"><button id="prev">Previous</button><button id="next" class="primary">Next</button></div></footer>
+<dialog id="proof"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+const portal='https://tullab-al-bayan.vercel.app/';
+const docs='https://github.com/iffat1187/Tullab_al_Bayan/tree/main/docs';
+const chapters=['The portal','Journey','The problem','Iffat','Pramit','Jihad','Mostofa','GitHub evidence','Impact','Closing'];
+const times=['0:00–1:15','1:15–2:45','2:45–3:45','3:45–4:55','4:55–5:55','5:55–7:05','7:05–8:00','8:00–8:35','8:35–9:25','9:25–9:40'];
+const cues=[
+ 'Introduce Team Helium. Show the sign-in screen and explain what staff and students can do. Use the screenshot if a live sign-in would take too long.',
+ 'Step through idea, charter, SRS, build and release. Explain how the six-day target shaped the first scope.',
+ 'Start with Before. Ask whether the student was marked present online and whether last month’s tuition was recorded. Switch to With the portal and show how the student can check both after signing in.',
+ 'Start with Iffat’s work on the staff dashboard, calendar, and Teacher Management. Close with responsive design and the Vercel release.',
+ 'Explain how Pramit set up the data and sign-in foundation, built batch homework, and corrected the production domain.',
+ 'Highlight how Jihad handled access approval, scholarship and PDF tools, and the fixes that followed testing.',
+ 'Show how Mostofa connected attendance, tuition, the student overview, and the roster to live data.',
+ 'Recognize all five contributor accounts. Open the screenshots if needed.',
+ 'Return to the original student question about attendance and tuition. Use the role views to show where each answer lives now.',
+ 'Read the closing message, pause, and thank the audience on behalf of Team Helium. Leave the remaining 20 seconds for questions or overrun.'
+];
+const journey=[
+ ['Round 02 idea','Choose a real recordkeeping problem at Al Bayan Institute.'],
+ ['Project Charter','Set a six-day MVP target for attendance and tuition with students able to see their own records.'],
+ ['SRS and WBS','Specify roles and workflows, expand to roster import, scholarships and homework, then assign ownership.'],
+ ['Build and verify','Connect the React frontend to Supabase and test the role-based workflows.'],
+ ['Deploy','Release the portal on Vercel and check the production domain.']
+];
+const impact=[
+ ['Institute office','Staff tracked attendance and tuition manually and looked up records when students asked.','Staff can record class attendance and update monthly tuition in one portal.'],
+ ['Teachers','Homework updates were handled outside a shared student dashboard.','Teachers can manage homework by batch, and students can find the assignment in their dashboard.'],
+ ['Students','Students contacted the office to confirm attendance or whether a payment was recorded.','Students sign in and check their attendance, tuition status and batch homework themselves.']
+];
+const team=[
+ ['Iffat Jahan','@iffat1187','Frontend and project management',[
+   ['1.4.1','Connected the staff dashboard to live batch homework.'],
+   ['1.4.1','Integrated the academic calendar with live batch data.'],
+   ['1.4.1','Completed curriculum navigation and Admin Export.'],
+   ['1.4.1','Coordinated browser QA and release sign-off.'],
+   ['1.4.1','Connected additional frontend features to Supabase.'],
+   ['1.4.1','Built Teacher Management in the Admin portal.'],
+   ['1.4.1','Added payment instructions to the Student sidebar.'],
+   ['1.4.1','Fixed payment instructions that failed to load.'],
+   ['1.4.1','Added Bayan educational information and fixed portal bugs.'],
+   ['1.4.1','Deployed the portal to Vercel and checked production.'],
+   ['1.4.1','Adapted layouts for phones, tablets and desktops.']
+ ]],
+ ['Pramit Datta','@Celestial-Pramit','Database, sign-in and homework',[
+   ['1.1.1','Set up local Supabase and applied database migrations.'],
+   ['1.1.1','Built the Google sign-in and roster-linking foundation.'],
+   ['1.1.1','Tested Google sign-in and student account linking.'],
+   ['1.4.1','Generated database types for the application.'],
+   ['1.4.1','Corrected the production Vercel domain.'],
+   ['1.6.1','Built batch homework storage, access and publishing.']
+ ]],
+ ['Jihad Mia','@jihadmia35','Access, tuition tools and fixes',[
+   ['1.1.1','Updated regression tests for database access rules.'],
+   ['1.3.1','Added a tuition table PDF download for admins.'],
+   ['1.3.1','Added configurable scholarships and tuition recalculation.'],
+   ['1.4.1','Resolved bugs found during project testing.'],
+   ['1.4.1','Polished the portal’s interface and usability.'],
+   ['1.4.1','Documented portal bugs with steps to reproduce them.'],
+   ['1.4.1','Fixed Teacher Management issues.'],
+   ['1.4.1','Retested teacher approval, revocation and access.'],
+   ['1.5.1','Added manual account linking and student approval.']
+ ]],
+ ['Mostofa Mohi Uddin Ahmed','@mohi-ahmed','Live attendance, tuition and roster',[
+   ['1.2.1','Connected class sessions and attendance to Supabase.'],
+   ['1.3.1','Connected monthly tuition for admins and students.'],
+   ['1.4.1','Integrated the student overview with live records and homework.'],
+   ['1.4.1','Tested roster updates, attendance saves and tuition balances.'],
+   ['1.5.1','Connected the live student roster and CSV import.']
+ ]]
+];
+const proof=['contributors.png','commits-1.png','commits-2.png','commits-3.png','commits-4.png'];
+const main=document.querySelector('#main'), nav=document.querySelector('#nav'), cue=document.querySelector('#cue');
+const panel=(title,body)=>'<article class="tile"><h3>'+title+'</h3><p>'+body+'</p></article>';
+const title=(label,name)=>'<p class="eyebrow">'+label+'</p><h2>'+name+'</h2>';
+function member([name,handle,role,tasks]){
+ return title('Who did what',name)+'<p><strong>'+role+'</strong> <span class="muted">· '+handle+'</span></p><p class="muted">'+tasks.length+' tasks marked Done in the Team Helium WBS Log</p><ul class="grid task-list">'+tasks.map(([code,task])=>'<li><span>'+code+'</span>'+task+'</li>').join('')+'</ul>';
+}
+const selectors=(options,selected,kind)=>'<div class="tabs" role="group" aria-label="'+kind+' options">'+options.map((name,i)=>'<button data-pick="'+i+'" aria-pressed="'+(i===selected)+'">'+name+'</button>').join('')+'</div>';
+let chapter=0, choice=0, notes=false;
+const problemWorkflow=[
+ ['manual','The student waits for the office to confirm',[
+  ['Ask the office','The student asks whether attendance or a payment was recorded.'],
+  ['Look up the record','Staff check attendance or tuition records by hand.'],
+  ['Reply to the student','Staff confirm what they found.']
+ ]],
+ ['portal','The student can check their own record',[
+  ['Update in one place','Staff record attendance and monthly tuition in the portal.'],
+  ['Sign in','The student opens their own dashboard.'],
+  ['Check the status','The student can see their attendance and tuition status on demand.']
+ ]]
+];
+function workflowPanel(index){
+ const [state,heading,steps]=problemWorkflow[index];
+ return '<article class="workflow-panel" data-state="'+state+'"><h3>'+heading+'</h3><ol class="workflow-steps">'+steps.map(([label,description])=>'<li><b>'+label+'</b>'+description+'</li>').join('')+'</ol></article>';
+}
+const screens=[
+ ()=>'<div class="hero"><div><p class="eyebrow">Presented by Team Helium</p><h1>Tullab al Bayan</h1><p>Al Bayan Institute’s portal for attendance, monthly tuition, batch homework and the academic calendar.</p><div class="actions"><a href="'+portal+'" target="_blank" rel="noopener">Open live portal</a><button class="primary" data-go="1">Start the journey</button></div></div><figure><img class="photo" src="portal.png" alt="Tullab al Bayan portal and Continue with Google sign-in"><figcaption>Deployed frontend · Google sign-in</figcaption></figure></div>',
+ ()=>title('Round 02','Complete project journey')+selectors(journey.map(x=>x[0]),choice,'Milestone')+'<article class="detail"><h3>'+journey[choice][0]+'</h3><p>'+journey[choice][1]+'</p></article><p class="actions"><a href="'+docs+'" target="_blank" rel="noopener">Project documentation on GitHub</a></p>',
+ ()=>title('Al Bayan Institute','The office had to confirm records by hand')+'<p class="muted">With one in-person class and one or two online classes each week, staff had to keep track of attendance alongside monthly tuition.</p>'+selectors(['Before','With the portal'],choice,'Workflow')+'<div class="workflow-detail" aria-live="polite" aria-atomic="true">'+workflowPanel(choice)+'</div>',
+ ...team.map(person=>()=>member(person)),
+ ()=>title('GitHub evidence','Five contributor accounts')+'<div class="split"><ul class="roster">'+team.map(([name,handle])=>'<li><b>'+name+'</b><span>'+handle+'</span></li>').join('')+'<li><b>Pointfex-branded account</b><span>Username not visible in the screenshot.</span></li></ul><div class="evidence"><img class="photo" src="contributors.png" alt="GitHub Contributors panel with five avatars"><div class="actions"><button data-proof="0">Enlarge contributors</button><button data-proof="1">Commit screenshots</button></div><p class="actions"><a href="'+docs+'" target="_blank" rel="noopener">GitHub project docs</a></p></div></div>',
+ ()=>title('Al Bayan Institute','How the portal solved the problem')+selectors(impact.map(item=>item[0]),choice,'User role')+'<div class="split" style="margin-top:1rem">'+panel('Before',impact[choice][1])+panel('With Tullab al Bayan',impact[choice][2])+'</div>',
+ ()=>'<h2 style="max-width:19ch">A little less admin. A little more time to learn.</h2><p class="muted" style="font-size:clamp(1.15rem,2.2vw,1.55rem);max-width:49ch">We built Tullab al Bayan to make the day a little easier for the people who study, teach, and work at Al Bayan Institute.</p><p class="gold" style="font-size:clamp(1.35rem,3vw,2.2rem)">Thank you from Team Helium.</p><div class="actions"><a href="https://tullabalbayan.pointfex.com/sign-in" target="_blank" rel="noopener">Open the live portal</a><button data-go="0">Return to the beginning</button></div>'
+];
+const dialog=document.querySelector('#proof');
+let exhibit=0;
+function showProof(index){
+ exhibit=index;const preview=dialog.querySelector('img');preview.src=proof[index];
+ preview.alt=index===0?'GitHub contributors screenshot':'GitHub commit history screenshot '+index;
+ dialog.querySelector('[data-step="-1"]').disabled=index===0;
+ dialog.querySelector('[data-step="1"]').disabled=index===proof.length-1;
+ if(!dialog.open)dialog.showModal();
+}
+dialog.insertAdjacentHTML('beforeend','<div class="actions"><button data-step="-1">Previous image</button><button data-step="1">Next image</button></div>');
+dialog.addEventListener('click',e=>{if(e.target.dataset.step)showProof(exhibit+Number(e.target.dataset.step));});
+function render(focus=false){
+ nav.innerHTML=chapters.map((name,i)=>'<button data-go="'+i+'" '+(i===chapter?'aria-current="step"':'')+'>'+name+'</button>').join('');
+ main.innerHTML='<section>'+screens[chapter]()+'</section>';
+ document.querySelector('#progress').textContent='Chapter '+(chapter+1)+' of '+chapters.length+' · '+times[chapter];
+ document.querySelector('#bar').style.width=((chapter+1)/chapters.length*100)+'%';
+ document.querySelector('#prev').disabled=chapter===0;
+ document.querySelector('#next').disabled=chapter===chapters.length-1;
+ cue.textContent=cues[chapter];cue.hidden=!notes;
+ if(focus){window.scrollTo(0,0);main.focus();}
+}
+function go(index){
+ if(index<0||index>=chapters.length)return;
+ chapter=index;choice=0;history.replaceState(null,'','#chapter-'+(index+1));render(true);
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');if(!button)return;
+ if(button.dataset.go!==undefined)go(Number(button.dataset.go));
+ if(button.dataset.pick!==undefined){
+  const selected=Number(button.dataset.pick);
+  if(selected===choice)return;
+  choice=selected;
+  const comparison=main.querySelector('.workflow-detail');
+  if(comparison){
+   main.querySelectorAll('[data-pick]').forEach(option=>option.setAttribute('aria-pressed',String(Number(option.dataset.pick)===choice)));
+   comparison.innerHTML=workflowPanel(choice);
+  }else{
+   render();
+   main.querySelector('[data-pick="'+choice+'"]').focus();
+  }
+ }
+ if(button.dataset.proof!==undefined)showProof(Number(button.dataset.proof));
+});
+document.querySelector('#prev').onclick=()=>go(chapter-1);
+document.querySelector('#next').onclick=()=>go(chapter+1);
+document.querySelector('#notes').onclick=e=>{notes=!notes;cue.hidden=!notes;e.target.setAttribute('aria-expanded',String(notes));};
+const full=document.querySelector('#full');
+full.hidden=!document.fullscreenEnabled;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.hidden=true;}};
+document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+document.addEventListener('keydown',e=>{if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(chapter+(e.key==='ArrowRight'?1:-1));}});
+const initial=Number(location.hash.split('-').pop())-1;
+if(Number.isInteger(initial)&&initial>=0&&initial<chapters.length)chapter=initial;
+render();
+</script>
+</html>
